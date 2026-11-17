@@ -15,7 +15,8 @@ import {
 import { renderReadingImage, downloadBlob, shareBlob, readingFileName } from './share-image.js';
 import { formatReadingText } from './reading-text.js';
 import { composeGuide, describeCard, guessInquiry, getInquiry, guideSearchText, INQUIRIES, isInquiryId, WAITING_LINE } from './card-guide.js';
-import { applySableVoice, sableOrders } from './readers/sable-voice.js';
+import { sableOrders } from './readers/sable-voice.js';
+import { applyReaderVoice, cardVoice } from './readers/voices.js';
 import { registry, ReaderRegistry } from './reader-interface.js';
 import { sound } from './sound.js';
 import { setupSoundControl, normaliseSoundState } from './sound-control.js';
@@ -1143,7 +1144,7 @@ function ensureReading() {
 
   let result = null;
   let failure = '';
-  // Built-in readers keep their names. The words are the card guide.
+  // Built-in readers read from the card guide and add a line of their own under each card.
   // A custom reader still supplies its own interpret().
   const guide = !reader || BUILT_IN_READER_IDS.has(reader.id);
   try {
@@ -1157,7 +1158,7 @@ function ensureReading() {
     failure = err && err.message ? err.message : String(err);
   }
   if (!result) result = ReaderRegistry.plainReading(spreadData, reader || {});
-  if (result.guide && reader && reader.id === 'sable_moreau') result = applySableVoice(result);
+  if (result.guide && reader) result = applyReaderVoice(result, reader.id);
 
   state.reading = {
     ...result,
@@ -1367,21 +1368,28 @@ function appendLabeledLine(container, className, label, text) {
   return line;
 }
 
-/** One card: what it is, its keywords, the usual meaning, then the kind of question. */
+/** The reader's own line for a card. What they do is in [square brackets], set in italics. */
+function voiceLine(name, text) {
+  const line = el('p', 'entry-voice');
+  line.appendChild(el('span', 'inquiry-name', name));
+  return appendSpeech(line, text);
+}
+
+/** One card: what it is, its keywords, the usual meaning, the kind of question, then the reader's own line. */
 function appendCardReading(container, data) {
   if (data && data.about) {
     container.appendChild(el('p', 'entry-about', data.about));
     if (data.keywords && data.keywords.length) appendLabeledLine(container, 'entry-keywords', 'Keywords', data.keywords.join(' · '));
     if (data.general) container.appendChild(el('p', 'entry-prose', data.general));
+    const rest = data.others || [];
     if (data.lead) {
       appendCategory(container, data.lead);
-      return;
+    } else if (rest.length) {
+      const block = el('div', 'entry-others');
+      for (const item of rest) appendCategory(block, item);
+      container.appendChild(block);
     }
-    const rest = data.others || [];
-    if (!rest.length) return;
-    const block = el('div', 'entry-others');
-    for (const item of rest) appendCategory(block, item);
-    container.appendChild(block);
+    if (data.voice) container.appendChild(voiceLine(data.voiceName, data.voice));
     return;
   }
   if (!data.lead && !data.body) {
@@ -1767,9 +1775,9 @@ function chooseReader(readerId) {
   const builtIn = BUILT_IN_READER_IDS.has(reader.id);
   if (builtIn) {
     const extra = reader.id === 'sable_moreau'
-      ? ' She adds an order under each kind of question. Stop means stop.'
-      : '';
-    showStatus(`${reader.name} is selected. The reading stays with the card guide.${extra}`);
+      ? 'She adds an order under each kind of question. Stop means stop.'
+      : `${reader.shortName || reader.name} adds a line under each card.`;
+    showStatus(`${reader.name} is selected. The reading stays with the card guide. ${extra}`);
     return;
   }
   showStatus(anyCardTurned() ? `Now read by ${reader.name}.` : `${reader.name} will read these cards.`);
@@ -1969,6 +1977,12 @@ function fillInquiryList(node, card, isReversed) {
       voice.appendChild(document.createTextNode(orders[item.id]));
       li.appendChild(voice);
     }
+    node.appendChild(li);
+  }
+  const line = reader ? cardVoice(reader.id, card.id, isReversed) : '';
+  if (line) {
+    const li = document.createElement('li');
+    li.appendChild(voiceLine(reader.shortName || reader.name, line));
     node.appendChild(li);
   }
 }

@@ -209,9 +209,15 @@ try {
   await page.eval(`document.querySelector('[data-reader-id="pippin"]').click()`);
   await page.wait(500);
   s = await look();
-  check('changing reader leaves the card guide in place', s.status === 'Pippin is selected. The reading stays with the card guide.', s.status);
-  const guide = await page.eval(`({ keywords: document.querySelectorAll('#readingSection .entry-keywords').length, actions: document.querySelectorAll('#readingSection em.reader-action').length })`);
-  check('the card guide has no stage directions', guide.keywords === 3 && guide.actions === 0, guide);
+  check('changing reader leaves the card guide in place', s.status === 'Pippin is selected. The reading stays with the card guide. Pippin adds a line under each card.', s.status);
+  const guide = await page.eval(`({
+    keywords: document.querySelectorAll('#readingSection .entry-keywords').length,
+    voices: [...document.querySelectorAll('#readingSection .entry-voice')].map(node => node.querySelector('.inquiry-name').textContent),
+    actions: document.querySelectorAll('#readingSection .entry-voice em.reader-action').length,
+    strayActions: document.querySelectorAll('#readingSection em.reader-action').length - document.querySelectorAll('#readingSection .entry-voice em.reader-action').length
+  })`);
+  check('the reader adds one line under each card, with what he does in italics', guide.keywords === 3 && guide.voices.join() === 'Pippin,Pippin,Pippin' && guide.actions >= 3, guide);
+  check('the card guide itself has no stage directions', guide.strayActions === 0, guide);
   await page.eval('window.scrollTo(0, 0)');
   await shot('07-pippin');
   await page.click('#changeReaderBtn');
@@ -234,7 +240,8 @@ try {
   await page.wait(500);
   s = await look();
   check('another reader still shows the card guide', s.firstKeywords && s.firstKeywords.startsWith('Keywords') && !s.firstSign, s.firstKeywords);
-  check('another reader drops Sable’s orders', await page.eval(`document.querySelectorAll('#readingSection .entry-voice').length`) === 0);
+  const morwennaVoice = await page.eval(`[...document.querySelectorAll('#readingSection .entry-voice')].map(node => node.innerText)`);
+  check('another reader drops Sable’s orders and says her own line', morwennaVoice.length === 3 && morwennaVoice.every(line => line.includes('Proverb:') && !line.includes('Order:')), morwennaVoice);
   await page.click('#changeReaderBtn');
   await page.wait(500);
   await page.eval(`document.querySelector('[data-reader-id="cassian_vetch"]').click()`);

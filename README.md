@@ -47,6 +47,7 @@ js/assets.js            Which size of each picture to load
 js/reader-interface.js  Reader registry and the suit/major tally helper
 js/readers/index.js     The list of built-in readers, in display order
 js/readers/compose.js   How every built-in reader's reading is put together
+js/readers/voices.js    The line each built-in reader adds under a card in the guide
 js/readers/             One file per reader; *-lines.js files hold the per-card text
 js/history.js           Reading records, browser history, link encoding
 js/reading-text.js      A reading as plain text, for copying
