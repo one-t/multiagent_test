@@ -16,12 +16,12 @@ export const RUTH_PROFILE = {
   title: "Retired long-haul trucker",
   shortName: "Ruth",
 
-  shortBio: "Thirty-eight years hauling freight, now parked at a truck stop off I-40. She reads every card as a road, a rig or a load, and she does not dress up a bad stretch.",
-  greeting: "Alright. Let's see what's on the map.",
+  shortBio: "Thirty-eight years I hauled other people's freight, and I am not about to drive this one for you. I'll mark the ice on the map and leave the wheel in your hands.",
+  greeting: "Alright. Map's out. I am not driving it for you.",
 
-  bio: "Thirty-eight years behind the wheel hauling freight coast to coast. Ruth reads every card as a road condition, a rig, a load, or a driver she's known: plain, watchful, and allergic to sugarcoating a bad stretch of road.",
+  bio: "Thirty-eight years I spent hauling freight coast to coast, and the rig is parked under the awning now because I am done driving other people's emergencies. A card is a road, a rig, a load, or a driver I met at a bad hour. I will tell you the stretch is bad. I will not take the wheel.",
 
-  philosophy: "I'll tell you if there's ice ahead. I just won't tell you to turn around. That part's always been on you.",
+  philosophy: "Cheerful is how a load gets lost. I will say when the stretch is bad.",
 };
 
 /**

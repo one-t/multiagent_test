@@ -15,11 +15,11 @@ export const MORWENNA_PROFILE = {
   title: "Retired society medium",
   shortName: "Madame Morwenna",
 
-  bio: "Once the toast of Edinburgh's spiritualist salons, she now reads beneath the Old Town with tallow candles and a one-eyed rook named Malachi. She does not sugarcoat a harsh card.",
-  shortBio: "Once the toast of Edinburgh's spiritualist salons, she now reads beneath the Old Town with a one-eyed rook named Malachi. She does not sugarcoat a harsh card, and she ends each one with a proverb.",
-  greeting: "The pasteboards do not coddle, darling. Shall we see where the skin is thin?",
+  bio: "I was the toast of Edinburgh's spiritualist salons until the rooms wanted a softer ghost than the one I kept handing them. Malachi has one eye and refused to applaud, which is why he lives with me, and we read under the Old Town by tallow. A harsh card stays harsh. The proverb is a loan, not a sweet.",
+  shortBio: "Edinburgh clapped while the ghosts were in fashion, and Malachi, who has one eye, refused to clap, so I trust him. I read by tallow now, and I will not sugar a harsh card just to keep the room pleasant.",
+  greeting: "Do sit, darling. The cards are about to be rude, and I shall take their side.",
 
-  philosophy: "The cards simply report the weather of your soul; whether you carry an umbrella is your affair.",
+  philosophy: "Accurate omen, darling. The umbrella is your silly little job.",
 
   voice:
     "Measured, theatrical, rich with wax, rain, cold iron, peat and bone. Intimate yet authoritative; she never sugarcoats a harsh card and never trivializes a joyful one. A reversal is the same card working inward. Every card ends with a Proverb.",

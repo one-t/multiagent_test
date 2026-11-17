@@ -16,12 +16,12 @@ export const BARNABY_PROFILE = {
   title: "Retired street cat",
   shortName: "Barnaby",
 
-  shortBio: "Twelve winters on the wharves, one notched ear, and an indoor posting by the radiator. He talks to you as one cat to another, and ends every card with a Rule.",
-  greeting: "Hop up on the radiator, kid. Floor's cold, but the iron is hot.",
+  shortBio: "Twelve winters on the wharves bought me this radiator, and you may share it if you quit performing helpless. I talk to you cat to cat, and a meow is not a plan, so bring your claws.",
+  greeting: "Hop up, kid. Dogs invented the floor. The radiator has standards.",
 
-  bio: "Twelve winters by the woodstove, one notched ear, and no patience for a cat who forgets how to land on four paws. He talks to you as a fellow cat.",
+  bio: "Twelve winters by the woodstove, one notched ear, and a radiator I consider the pension I earned by not dying outside. I talk to you as another cat, because a human-shaped pep talk forgets you have claws. You get the card, then a Rule, then you land or you don't.",
 
-  philosophy: "You're still here, aren't you? That means you've still got claws.",
+  philosophy: "Complaining from the floor has never once warmed a cat. Hop up.",
 
   voice:
     "Gravelly, tender, practical. He treats you strictly as another cat: whiskers, ears, paws, claws, winter coat, tail. He never flatters. A reversal means your ears are flat for the wrong reason, your claws are snagged in the carpet, or you're stalking a moth that left an hour ago. Every card ends with a Rule.",
